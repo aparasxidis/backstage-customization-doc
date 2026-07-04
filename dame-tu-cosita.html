@@ -1,0 +1,283 @@
+<title>Dame Tu Cosita</title>
+<style>
+  :root {
+    --green: #8cff1a;
+    --green-deep: #5fbf00;
+    --green-shadow: #2f6b00;
+    --pink: #ff1e88;
+    --purple: #7a17d6;
+    --cyan: #00d0ff;
+    --stage: #160726;
+    --stage-2: #2a0a47;
+    --ink: #0b0316;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { height: 100%; margin: 0; }
+
+  body {
+    display: grid;
+    place-items: center;
+    min-height: 100%;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 90% at 50% 8%, #3a0f63 0%, var(--stage) 55%, var(--ink) 100%);
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* pulsing disco glow behind everything */
+  .glow {
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(40% 40% at 50% 78%, rgba(255,30,136,.45), transparent 70%),
+      radial-gradient(45% 45% at 22% 30%, rgba(0,208,255,.30), transparent 70%),
+      radial-gradient(45% 45% at 80% 35%, rgba(122,23,214,.35), transparent 70%);
+    animation: throb 1.6s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes throb { 50% { opacity: .55; } }
+
+  .scene {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    z-index: 2;
+    padding: 24px;
+  }
+
+  /* ---- Title ---- */
+  .title {
+    margin: 0;
+    text-align: center;
+    line-height: .9;
+    font-weight: 900;
+    letter-spacing: -.02em;
+    text-transform: uppercase;
+    font-size: clamp(2.4rem, 9vw, 5.5rem);
+    color: var(--green);
+    text-shadow:
+      0 0 6px rgba(140,255,26,.7),
+      3px 4px 0 var(--green-shadow),
+      6px 8px 0 rgba(0,0,0,.35);
+    animation: wobble 1.2s ease-in-out infinite;
+  }
+  .title small {
+    display: block;
+    font-size: .34em;
+    letter-spacing: .35em;
+    color: var(--cyan);
+    text-shadow: 0 0 10px rgba(0,208,255,.8);
+    margin-top: .4em;
+    animation: none;
+  }
+  @keyframes wobble {
+    0%, 100% { transform: rotate(-2deg) scale(1); }
+    50%      { transform: rotate(2deg) scale(1.04); }
+  }
+
+  /* ---- The dancer ---- */
+  .stage {
+    width: min(340px, 78vw);
+    height: 360px;
+    position: relative;
+    display: grid;
+    place-items: end center;
+  }
+
+  .alien {
+    position: relative;
+    width: 180px;
+    height: 300px;
+    transform-origin: 50% 92%;
+    animation: bounce 0.5s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0) rotate(-4deg); }
+    50%      { transform: translateY(-26px) rotate(4deg); }
+  }
+
+  .alien svg { display: block; overflow: visible; }
+
+  /* limbs swing from their sockets */
+  .arm-l { transform-origin: 62px 118px; animation: swingL .5s ease-in-out infinite; }
+  .arm-r { transform-origin: 118px 118px; animation: swingR .5s ease-in-out infinite; }
+  .leg-l { transform-origin: 78px 196px; animation: kickL .5s ease-in-out infinite; }
+  .leg-r { transform-origin: 102px 196px; animation: kickR .5s ease-in-out infinite; }
+  .antenna { transform-origin: 90px 44px; animation: bop .5s ease-in-out infinite; }
+
+  @keyframes swingL { 0%,100% { transform: rotate(38deg); } 50% { transform: rotate(-52deg); } }
+  @keyframes swingR { 0%,100% { transform: rotate(-38deg); } 50% { transform: rotate(52deg); } }
+  @keyframes kickL  { 0%,100% { transform: rotate(14deg); }  50% { transform: rotate(-20deg); } }
+  @keyframes kickR  { 0%,100% { transform: rotate(-14deg); } 50% { transform: rotate(20deg); } }
+  @keyframes bop    { 0%,100% { transform: rotate(-16deg); } 50% { transform: rotate(16deg); } }
+
+  /* shadow on the floor */
+  .shadow {
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    width: 150px;
+    height: 26px;
+    background: radial-gradient(50% 50%, rgba(0,0,0,.55), transparent 70%);
+    transform: translateX(-50%);
+    animation: squash .5s ease-in-out infinite;
+  }
+  @keyframes squash {
+    0%, 100% { transform: translateX(-50%) scale(1); opacity: .55; }
+    50%      { transform: translateX(-50%) scale(.7); opacity: .3; }
+  }
+
+  /* disco floor */
+  .floor {
+    position: absolute;
+    bottom: 0; left: 50%;
+    width: 460px; height: 120px;
+    transform: translateX(-50%);
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.09) 0 2px, transparent 2px 42px),
+      linear-gradient(180deg, transparent, rgba(255,30,136,.18));
+    -webkit-mask-image: radial-gradient(80% 120% at 50% 0%, #000 40%, transparent 75%);
+            mask-image: radial-gradient(80% 120% at 50% 0%, #000 40%, transparent 75%);
+    pointer-events: none;
+  }
+
+  /* now-playing strip */
+  .np {
+    margin-top: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.14);
+    backdrop-filter: blur(6px);
+    font-variant-numeric: tabular-nums;
+    font-size: .8rem;
+    letter-spacing: .04em;
+  }
+  .np b { color: var(--green); font-weight: 800; }
+  .bars { display: inline-flex; gap: 3px; align-items: flex-end; height: 16px; }
+  .bars i {
+    width: 3px; background: var(--cyan); border-radius: 2px;
+    animation: eq .6s ease-in-out infinite;
+  }
+  .bars i:nth-child(2){ animation-delay: .15s; background: var(--pink); }
+  .bars i:nth-child(3){ animation-delay: .3s; }
+  .bars i:nth-child(4){ animation-delay: .45s; background: var(--pink); }
+  @keyframes eq { 0%,100% { height: 4px; } 50% { height: 16px; } }
+
+  /* falling confetti */
+  .confetti {
+    position: fixed; inset: 0; pointer-events: none; z-index: 1;
+    overflow: hidden;
+  }
+  .confetti span {
+    position: absolute;
+    top: -40px;
+    font-size: 22px;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    to { transform: translateY(115vh) rotate(540deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 3s !important; }
+  }
+</style>
+
+<div class="glow"></div>
+<div class="confetti" id="confetti"></div>
+
+<div class="scene">
+  <h1 class="title">Dame Tu<br>Cosita<small>ah ah ah</small></h1>
+
+  <div class="stage">
+    <div class="floor"></div>
+    <div class="alien">
+      <svg viewBox="0 0 180 300" width="180" height="300" aria-label="Dancing green alien">
+        <!-- LEGS -->
+        <g class="leg-l">
+          <rect x="72" y="196" width="12" height="70" rx="6" fill="#5fbf00"/>
+          <ellipse cx="66" cy="272" rx="20" ry="11" fill="#ffffff"/>
+          <ellipse cx="66" cy="270" rx="20" ry="9" fill="#e0e0e0"/>
+        </g>
+        <g class="leg-r">
+          <rect x="96" y="196" width="12" height="70" rx="6" fill="#5fbf00"/>
+          <ellipse cx="114" cy="272" rx="20" ry="11" fill="#ffffff"/>
+          <ellipse cx="114" cy="270" rx="20" ry="9" fill="#e0e0e0"/>
+        </g>
+
+        <!-- ARMS -->
+        <g class="arm-l">
+          <rect x="52" y="112" width="11" height="66" rx="5.5" fill="#6cd400"/>
+          <circle cx="57" cy="182" r="9" fill="#8cff1a"/>
+        </g>
+        <g class="arm-r">
+          <rect x="117" y="112" width="11" height="66" rx="5.5" fill="#6cd400"/>
+          <circle cx="123" cy="182" r="9" fill="#8cff1a"/>
+        </g>
+
+        <!-- BODY -->
+        <ellipse cx="90" cy="150" rx="42" ry="56" fill="#8cff1a"/>
+        <ellipse cx="90" cy="150" rx="42" ry="56" fill="url(#belly)"/>
+
+        <!-- HEAD -->
+        <ellipse cx="90" cy="92" rx="50" ry="46" fill="#8cff1a"/>
+        <ellipse cx="90" cy="92" rx="50" ry="46" fill="url(#belly)"/>
+
+        <!-- ANTENNA -->
+        <g class="antenna">
+          <path d="M90 50 Q86 24 96 14" stroke="#6cd400" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <circle cx="98" cy="12" r="9" fill="#ff1e88"/>
+          <circle cx="95" cy="9" r="3" fill="#ff8ec4"/>
+        </g>
+
+        <!-- EYE (single big goofy eye) -->
+        <ellipse cx="90" cy="88" rx="26" ry="30" fill="#ffffff"/>
+        <circle cx="96" cy="94" r="12" fill="#0b0316"/>
+        <circle cx="100" cy="90" r="4" fill="#fff"/>
+
+        <!-- MOUTH -->
+        <path d="M74 122 Q90 138 106 122" stroke="#2f6b00" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+        <defs>
+          <radialGradient id="belly" cx="38%" cy="32%" r="75%">
+            <stop offset="0%" stop-color="#c6ff7a" stop-opacity=".9"/>
+            <stop offset="55%" stop-color="#8cff1a" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#2f6b00" stop-opacity=".45"/>
+          </radialGradient>
+        </defs>
+      </svg>
+      <div class="shadow"></div>
+    </div>
+  </div>
+
+  <div class="np">
+    <span class="bars"><i></i><i></i><i></i><i></i></span>
+    Now playing: <b>Dame Tu Cosita</b> — El Chombo
+  </div>
+</div>
+
+<script>
+  // scatter confetti emojis with varied speed/position
+  const box = document.getElementById('confetti');
+  const bits = ['👽','💚','🛸','✨','🎶','💃'];
+  for (let i = 0; i < 22; i++) {
+    const s = document.createElement('span');
+    s.textContent = bits[i % bits.length];
+    s.style.left = (Math.random() * 100) + 'vw';
+    s.style.animationDuration = (3 + Math.random() * 4) + 's';
+    s.style.animationDelay = (-Math.random() * 6) + 's';
+    s.style.fontSize = (16 + Math.random() * 18) + 'px';
+    s.style.opacity = 0.6 + Math.random() * 0.4;
+    box.appendChild(s);
+  }
+</script>
